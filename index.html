@@ -1,0 +1,964 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#ecc390" />
+    <meta name="description" content="Crumb — a warm, rough-edged display typeface made to leave a trace." />
+    <title>Crumb — Type Specimen</title>
+    <link rel="stylesheet" crossorigin href="./assets/index-Cnw5cy8n.css">
+    <style>
+      @font-face {
+        font-family: 'Crumb';
+        src: url('./fonts/Crumb-Regular.otf') format('opentype'),
+             url('./fonts/Crumb-Regular.ttf') format('truetype');
+        font-display: swap;
+        font-style: normal;
+        font-weight: 400;
+      }
+
+      :root {
+        --paper: #ecc390;
+        --ink: #5c2a12;
+        --line: #5c2a12;
+        --body: 'Iowan Old Style', 'Palatino Linotype', 'Book Antiqua', Georgia, serif;
+        --utility: 'Avenir Next', Avenir, 'Century Gothic', sans-serif;
+        --mono: var(--utility);
+      }
+
+      body {
+        font-family: var(--body);
+        font-size: 18px;
+      }
+
+      .site-nav,
+      .section-head,
+      .hero-meta,
+      .section-label,
+      .proof-controls,
+      .download-meta,
+      .footer,
+      .poster-index {
+        font-family: var(--utility);
+        font-size: clamp(12px, 0.75vw, 14px);
+        font-variant-numeric: tabular-nums;
+        letter-spacing: 0.1em;
+        line-height: 1.4;
+      }
+
+      .proof-controls textarea {
+        font-family: var(--body);
+        font-size: clamp(18px, 1.1vw, 22px);
+        resize: none;
+      }
+
+      .range-row {
+        grid-template-columns: 56px minmax(100px, 1fr) 64px;
+        gap: 14px;
+      }
+
+      .range-row > span:first-child {
+        text-align: right;
+      }
+
+      .range-row output {
+        text-align: left;
+      }
+
+      .range-row input[type='range'] {
+        appearance: none;
+        width: 100%;
+        height: 28px;
+        margin: 0;
+        cursor: ew-resize;
+        background: transparent;
+      }
+
+      .range-row input[type='range']::-webkit-slider-runnable-track {
+        height: 2px;
+        background: var(--ink);
+      }
+
+      .range-row input[type='range']::-webkit-slider-thumb {
+        appearance: none;
+        width: 16px;
+        height: 16px;
+        margin-top: -7px;
+        border: 2px solid var(--ink);
+        border-radius: 0;
+        background: var(--paper);
+        transform: rotate(45deg);
+        transition: background-color 140ms ease, transform 140ms ease, box-shadow 140ms ease;
+      }
+
+      .range-row input[type='range']::-moz-range-track {
+        height: 2px;
+        border: 0;
+        background: var(--ink);
+      }
+
+      .range-row input[type='range']::-moz-range-thumb {
+        width: 12px;
+        height: 12px;
+        border: 2px solid var(--ink);
+        border-radius: 0;
+        background: var(--paper);
+        transform: rotate(45deg);
+        transition: background-color 140ms ease, transform 140ms ease, box-shadow 140ms ease;
+      }
+
+      .range-row input[type='range']:hover::-webkit-slider-thumb {
+        background: var(--ink);
+      }
+
+      .range-row input[type='range']:hover::-moz-range-thumb {
+        background: var(--ink);
+      }
+
+      .range-row input[type='range']:active::-webkit-slider-thumb {
+        transform: rotate(45deg) scale(1.18);
+      }
+
+      .range-row input[type='range']:active::-moz-range-thumb {
+        transform: rotate(45deg) scale(1.18);
+      }
+
+      .range-row input[type='range']:focus-visible {
+        outline: none;
+      }
+
+      .range-row input[type='range']:focus-visible::-webkit-slider-thumb {
+        box-shadow: 0 0 0 4px var(--paper), 0 0 0 6px var(--ink);
+      }
+
+      .range-row input[type='range']:focus-visible::-moz-range-thumb {
+        box-shadow: 0 0 0 4px var(--paper), 0 0 0 6px var(--ink);
+      }
+
+      .wordmark {
+        font-size: 30px;
+        line-height: 0.75;
+      }
+
+      .hero-word {
+        margin-inline: auto;
+        visibility: hidden;
+        transform: none !important;
+      }
+
+      .hero-word[data-scroll-ready='true'] {
+        visibility: visible;
+      }
+
+      .hero {
+        border-bottom: 0;
+        min-height: 170svh;
+        display: block;
+      }
+
+      .hero-title-mask {
+        height: calc(100svh - 54px);
+        position: sticky;
+        top: 54px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+      }
+
+      .hero h1 {
+        width: 100%;
+        text-align: center;
+      }
+
+      .hero-letter {
+        display: inline-block;
+        transform: rotate(var(--resting-rotation));
+        transform-origin: 50% 52%;
+        transition: none !important;
+      }
+
+      .hero-letter.is-upright {
+        transform: rotate(0deg);
+      }
+
+      .hero-word:hover .hero-letter {
+        transform: rotate(0deg);
+      }
+
+      .hero-meta {
+        border-top: 0;
+        grid-template-columns: 1fr auto;
+        display: none;
+      }
+
+      .hero-meta p:nth-child(2) {
+        display: none;
+      }
+
+      .hero-meta p:last-child {
+        grid-column: 2;
+        justify-self: end;
+      }
+
+      .site-nav {
+        border-bottom: 0;
+        top: 12px;
+      }
+
+      .site-nav a {
+        padding: 0;
+        transition: none;
+      }
+
+      .site-nav a:hover {
+        text-decoration: none;
+      }
+
+      body:has(.site-nav a:hover),
+      body:has(.download-actions a:hover) {
+        --paper: #5c2a12;
+        --ink: #ecc390;
+        --line: #ecc390;
+      }
+
+      .proof .section-head {
+        display: none;
+      }
+
+      .proof {
+        min-height: 100svh;
+        display: grid;
+        align-content: center;
+        padding-top: clamp(48px, 6vh, 80px);
+        padding-bottom: clamp(48px, 6vh, 80px);
+      }
+
+      .proof-grid {
+        grid-template-columns: minmax(0, 1fr);
+        gap: clamp(112px, 14vh, 192px);
+        padding-top: 0;
+      }
+
+      .proof-controls {
+        width: min(100%, 760px);
+        margin-inline: auto;
+      }
+
+      .proof-canvas {
+        min-height: clamp(200px, 28vh, 300px);
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        text-align: center;
+      }
+
+      .proof-line {
+        text-align: center;
+      }
+
+      .glyphs .section-head {
+        display: none;
+      }
+
+      .glyph-grid {
+        width: 100%;
+        overflow: hidden;
+        border-left: 0;
+        display: block;
+        cursor: grab;
+        touch-action: pan-y;
+      }
+
+      .glyph-grid .glyph-cell {
+        cursor: grab;
+        transform: none !important;
+      }
+
+      .glyph-grid .glyph-cell.is-active {
+        color: var(--ink);
+        background: transparent;
+      }
+
+      .glyph-grid .glyph-cell.is-active:hover {
+        color: var(--paper);
+        background: var(--ink);
+      }
+
+      .glyph-grid.is-dragging,
+      .glyph-grid.is-dragging .glyph-cell {
+        cursor: grabbing;
+        user-select: none;
+      }
+
+      .glyph-marquee-track {
+        width: max-content;
+        display: flex;
+        will-change: transform;
+        animation: glyph-marquee 110s linear infinite;
+      }
+
+      .glyph-marquee-set {
+        display: flex;
+        flex: none;
+      }
+
+      .glyph-marquee-set .glyph-cell {
+        width: clamp(120px, 10vw, 205px);
+        flex: 0 0 clamp(120px, 10vw, 205px);
+      }
+
+      .glyph-grid:hover .glyph-marquee-track {
+        animation-play-state: paused;
+      }
+
+      @keyframes glyph-marquee {
+        to {
+          transform: translate3d(-50%, 0, 0);
+        }
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        .hero {
+          min-height: 100svh;
+        }
+
+        .hero-letter {
+          transform: none;
+        }
+
+        .glyph-marquee-track {
+          animation: none;
+          transform: none;
+          will-change: auto;
+        }
+      }
+
+      .poster-gallery .section-head {
+        display: none;
+      }
+
+      .poster-words span:nth-child(2) {
+        margin-right: clamp(24px, 8vw, 160px);
+      }
+
+      .poster-track,
+      .poster-statement {
+        will-change: transform;
+      }
+
+      @media (min-width: 801px) {
+        .poster-track {
+          transform: translate3d(var(--poster-track-x, 0vw), 0, 0) !important;
+        }
+
+        .poster-one .poster-huge {
+          transform: translate3d(var(--poster-one-x, -3vw), -50%, 0) !important;
+        }
+
+        .poster-two .poster-glyph {
+          transform: translate(-50%, -50%)
+            rotate(var(--poster-two-rotation, -6deg))
+            scale(var(--poster-two-scale, 0.96)) !important;
+        }
+
+        .poster-two .poster-words {
+          transform: translate3d(var(--poster-words-x, 5vw), 0, 0) !important;
+        }
+
+        .poster-three .poster-alpha {
+          transform: translate3d(var(--poster-alpha-x, 6vw), 0, 0) !important;
+        }
+
+        .poster-three .poster-statement {
+          opacity: var(--poster-statement-opacity, 0.3) !important;
+          transform: translate3d(0, var(--poster-statement-y, 18%), 0) !important;
+        }
+      }
+
+      .poster-three .poster-statement {
+        color: var(--ink);
+        opacity: 1 !important;
+      }
+
+      .poster-index {
+        display: none;
+      }
+
+      .download .section-label {
+        display: none;
+      }
+
+      .footer {
+        display: none;
+      }
+
+      .glyphs,
+      .poster-gallery {
+        border-top: 0;
+      }
+
+      .download {
+        border-bottom: 0;
+        min-height: 100svh;
+        align-items: center;
+        justify-items: center;
+        grid-template-columns: minmax(0, 1fr);
+        gap: clamp(48px, 8vh, 96px);
+        text-align: center;
+      }
+
+      .download > div:first-child {
+        width: 100%;
+      }
+
+      .download h2 {
+        font-size: clamp(56px, 13vw, 240px);
+        line-height: 0.72;
+        white-space: nowrap;
+      }
+
+      .download-meta {
+        width: min(100%, 1000px);
+        align-self: center;
+      }
+
+      .download-meta > p {
+        display: none;
+      }
+
+      .download-actions {
+        width: 100%;
+        border: 0;
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 20px;
+      }
+
+      .download-actions a,
+      .download-actions a + a {
+        min-height: clamp(96px, 12vh, 140px);
+        align-items: center;
+        border: 2px solid var(--ink);
+        padding: clamp(24px, 3vw, 40px);
+        font-size: clamp(16px, 1.2vw, 22px);
+        font-weight: 700;
+      }
+
+      .download-actions a:hover {
+        color: var(--ink);
+        background: transparent;
+      }
+
+      .download-icon {
+        width: 30px;
+        height: 30px;
+        flex: none;
+        stroke: currentColor;
+        stroke-width: 3.25;
+        stroke-linecap: square;
+        stroke-linejoin: miter;
+        fill: none;
+      }
+
+      @media (width <= 600px) {
+        .download-actions {
+          grid-template-columns: 1fr;
+        }
+      }
+    </style>
+    <script type="module" crossorigin src="./assets/index-CtXrwaKv.js"></script>
+    <script type="module">
+      const root = document.querySelector('#root');
+
+      const updateSiteCopy = () => {
+        const textArea = document.querySelector('.proof-controls textarea');
+        const posterWords = [...document.querySelectorAll('.poster-words span')];
+        const posterGlyph = document.querySelector('.poster-two .poster-glyph');
+        const posterStatement = document.querySelector('.poster-statement');
+        const downloadTitle = document.querySelector('.download h2');
+        const downloadIconSlots = [
+          ...document.querySelectorAll('.download-actions a span')
+        ];
+
+        if (
+          !textArea
+          || posterWords.length !== 3
+          || !posterGlyph
+          || !posterStatement
+          || !downloadTitle
+          || downloadIconSlots.length !== 2
+        ) return false;
+
+        const setTextAreaValue = Object.getOwnPropertyDescriptor(
+          HTMLTextAreaElement.prototype,
+          'value'
+        ).set;
+        setTextAreaValue.call(
+          textArea,
+          'Rough around the edges; warm in the center. Made to leave a trace.'
+        );
+        textArea.dispatchEvent(new Event('input', { bubbles: true }));
+
+        ['FORM', 'TEXTURE', 'TRACE'].forEach((word, index) => {
+          posterWords[index].textContent = word;
+        });
+        posterGlyph.textContent = 'C';
+
+        posterStatement.replaceChildren(
+          document.createTextNode('EDGES BREAK.'),
+          document.createElement('br'),
+          document.createTextNode('CHARACTER HOLDS.')
+        );
+        downloadTitle.textContent = 'Try it out!';
+
+        const svgNamespace = 'http://www.w3.org/2000/svg';
+        downloadIconSlots.forEach((slot) => {
+          const icon = document.createElementNS(svgNamespace, 'svg');
+          const arrow = document.createElementNS(svgNamespace, 'path');
+          const tray = document.createElementNS(svgNamespace, 'path');
+          icon.setAttribute('viewBox', '0 0 24 24');
+          icon.setAttribute('aria-hidden', 'true');
+          icon.classList.add('download-icon');
+          arrow.setAttribute('d', 'M12 3v12m-5-5 5 5 5-5');
+          tray.setAttribute('d', 'M5 21h14');
+          icon.append(arrow, tray);
+          slot.replaceChildren(icon);
+        });
+        return true;
+      };
+
+      const setupHeroScrollSequence = () => {
+        const hero = document.querySelector('.hero');
+        const heroTitle = document.querySelector('.hero h1');
+        const heroWord = document.querySelector('.hero-word');
+
+        if (!hero || !heroTitle || !heroWord) return false;
+        if (heroWord.dataset.scrollReady) return true;
+
+        const title = heroWord.textContent.trim();
+        const rotations = [-90, 180, 90, -180, 270];
+        const fragment = document.createDocumentFragment();
+
+        [...title].forEach((character, index) => {
+          const letter = document.createElement('span');
+          letter.className = 'hero-letter';
+          letter.textContent = character;
+          letter.setAttribute('aria-hidden', 'true');
+          letter.style.setProperty(
+            '--resting-rotation',
+            `${rotations[index % rotations.length]}deg`
+          );
+          fragment.append(letter);
+        });
+
+        heroTitle.setAttribute('aria-label', title);
+        heroWord.replaceChildren(fragment);
+        heroWord.dataset.scrollReady = 'true';
+
+        const letters = [...heroWord.querySelectorAll('.hero-letter')];
+        const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
+        let lastUprightCount = -1;
+        let scrollFrame = 0;
+
+        const updateLetters = () => {
+          scrollFrame = 0;
+          const scrollRange = Math.max(hero.offsetHeight - innerHeight, 1);
+          const progress = Math.min(
+            1,
+            Math.max(0, (window.scrollY - hero.offsetTop) / scrollRange)
+          );
+          const uprightCount = reduceMotion
+            ? letters.length
+            : progress === 0
+              ? 0
+              : Math.min(letters.length, Math.ceil(progress * letters.length));
+
+          if (uprightCount === lastUprightCount) return;
+          letters.forEach((letter, index) => {
+            letter.classList.toggle('is-upright', index < uprightCount);
+          });
+          lastUprightCount = uprightCount;
+        };
+
+        const requestLetterUpdate = () => {
+          if (!scrollFrame) scrollFrame = requestAnimationFrame(updateLetters);
+        };
+
+        window.addEventListener('scroll', requestLetterUpdate, { passive: true });
+        window.addEventListener('resize', requestLetterUpdate);
+        updateLetters();
+        return true;
+      };
+
+      const setupPosterSequence = () => {
+        const viewport = document.querySelector('.poster-viewport');
+        const track = document.querySelector('.poster-track');
+        const firstTitle = document.querySelector('.poster-one .poster-huge');
+        const secondGlyph = document.querySelector('.poster-two .poster-glyph');
+        const secondWords = document.querySelector('.poster-two .poster-words');
+        const thirdAlphabet = document.querySelector('.poster-three .poster-alpha');
+        const thirdStatement = document.querySelector('.poster-three .poster-statement');
+
+        if (
+          !viewport
+          || !track
+          || !firstTitle
+          || !secondGlyph
+          || !secondWords
+          || !thirdAlphabet
+          || !thirdStatement
+        ) return false;
+
+        if (viewport.dataset.sequenceReady) return true;
+        viewport.dataset.sequenceReady = 'true';
+
+        const desktop = matchMedia('(min-width: 801px)');
+        const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)');
+        if (!desktop.matches || reduceMotion.matches) return true;
+
+        const clamp = (value) => Math.min(1, Math.max(0, value));
+        const smoothstep = (value) => {
+          const progress = clamp(value);
+          return progress * progress * (3 - 2 * progress);
+        };
+
+        let sequenceFrame = 0;
+
+        const updateSequence = () => {
+          sequenceFrame = 0;
+          const parent = viewport.parentElement;
+          const stage = parent?.classList.contains('pin-spacer') ? parent : viewport;
+          const scrollDistance = stage.offsetHeight - innerHeight;
+          if (scrollDistance <= 1) return;
+
+          const progress = clamp(-stage.getBoundingClientRect().top / scrollDistance);
+          let travel = 0;
+
+          if (progress < 0.08) {
+            travel = 0;
+          } else if (progress < 0.44) {
+            travel = smoothstep((progress - 0.08) / 0.36) * 0.5;
+          } else if (progress < 0.56) {
+            travel = 0.5;
+          } else if (progress < 0.92) {
+            travel = 0.5 + smoothstep((progress - 0.56) / 0.36) * 0.5;
+          } else {
+            travel = 1;
+          }
+
+          const firstExit = smoothstep((progress - 0.08) / 0.36);
+          const secondPass = smoothstep((progress - 0.34) / 0.32);
+          const thirdArrival = smoothstep((progress - 0.56) / 0.36);
+
+          viewport.style.setProperty('--poster-track-x', `${-travel * 200}vw`);
+          viewport.style.setProperty(
+            '--poster-one-x',
+            `${-3 + firstExit * 12}vw`
+          );
+          viewport.style.setProperty(
+            '--poster-two-rotation',
+            `${-6 + secondPass * 12}deg`
+          );
+          viewport.style.setProperty(
+            '--poster-two-scale',
+            `${0.96 + Math.sin(secondPass * Math.PI) * 0.08}`
+          );
+          viewport.style.setProperty(
+            '--poster-words-x',
+            `${5 - secondPass * 10}vw`
+          );
+          viewport.style.setProperty(
+            '--poster-alpha-x',
+            `${6 - thirdArrival * 11}vw`
+          );
+          viewport.style.setProperty(
+            '--poster-statement-y',
+            `${(1 - thirdArrival) * 18}%`
+          );
+          viewport.style.setProperty(
+            '--poster-statement-opacity',
+            `${0.3 + thirdArrival * 0.7}`
+          );
+        };
+
+        const requestSequenceUpdate = () => {
+          if (!sequenceFrame) sequenceFrame = requestAnimationFrame(updateSequence);
+        };
+
+        window.addEventListener('scroll', requestSequenceUpdate, { passive: true });
+        window.addEventListener('resize', requestSequenceUpdate);
+        document.fonts.ready.then(requestSequenceUpdate);
+        requestSequenceUpdate();
+        return true;
+      };
+
+      const setupGlyphMarquee = () => {
+        const grid = document.querySelector('.glyph-grid');
+
+        if (!grid) return false;
+        if (grid.dataset.marqueeReady) return true;
+
+        const cells = [...grid.querySelectorAll(':scope > .glyph-cell')];
+        if (!cells.length) return false;
+
+        const track = document.createElement('div');
+        const primarySet = document.createElement('div');
+        const duplicateSet = document.createElement('div');
+        track.className = 'glyph-marquee-track';
+        primarySet.className = 'glyph-marquee-set';
+        duplicateSet.className = 'glyph-marquee-set';
+        duplicateSet.setAttribute('aria-hidden', 'true');
+
+        cells.forEach((cell) => {
+          primarySet.append(cell);
+
+          const duplicate = cell.cloneNode(true);
+          duplicate.tabIndex = -1;
+          duplicate.removeAttribute('aria-label');
+          duplicate.addEventListener('click', () => cell.click());
+          duplicateSet.append(duplicate);
+        });
+
+        const syncActiveGlyph = () => {
+          requestAnimationFrame(() => {
+            const activeGlyph = primarySet.querySelector('.is-active')?.textContent;
+            duplicateSet.querySelectorAll('.glyph-cell').forEach((cell) => {
+              cell.classList.toggle('is-active', cell.textContent === activeGlyph);
+            });
+          });
+        };
+
+        grid.addEventListener('click', syncActiveGlyph);
+        track.append(primarySet, duplicateSet);
+        grid.append(track);
+
+        const featureGlyph = document.querySelector('.glyph-feature span');
+        let hoveredGlyph = '';
+        let focusedGlyph = '';
+        let lastGlyph = featureGlyph?.textContent ?? '';
+        let trackingFrame = 0;
+        let isVisible = false;
+        let heldAnimation = null;
+        let dragState = null;
+        let suppressClick = false;
+
+        const showGlyph = (glyph) => {
+          if (!featureGlyph || !glyph || glyph === lastGlyph) return;
+          featureGlyph.textContent = glyph;
+          lastGlyph = glyph;
+        };
+
+        const trackCenteredGlyph = () => {
+          if (!isVisible) return;
+
+          if (!hoveredGlyph && !focusedGlyph) {
+            const bounds = grid.getBoundingClientRect();
+            const centeredElement = document.elementFromPoint(
+              bounds.left + bounds.width / 2,
+              bounds.top + bounds.height / 2
+            );
+            const centeredCell = centeredElement?.closest('.glyph-cell');
+            showGlyph(centeredCell?.textContent);
+          }
+
+          trackingFrame = requestAnimationFrame(trackCenteredGlyph);
+        };
+
+        grid.addEventListener('pointerover', (event) => {
+          const cell = event.target.closest('.glyph-cell');
+          if (!cell) return;
+          hoveredGlyph = cell.textContent;
+          showGlyph(hoveredGlyph);
+        });
+
+        grid.addEventListener('pointerleave', () => {
+          hoveredGlyph = '';
+          if (heldAnimation && !dragState) {
+            heldAnimation.play();
+            heldAnimation = null;
+          }
+        });
+
+        grid.addEventListener('pointerdown', (event) => {
+          if (event.button !== 0) return;
+
+          const animation = track.getAnimations()[0];
+          const cycleWidth = primarySet.getBoundingClientRect().width;
+          const duration = Number(animation?.effect.getTiming().duration);
+          if (!animation || !cycleWidth || !duration) return;
+
+          animation.pause();
+          heldAnimation = animation;
+          dragState = {
+            animation,
+            cycleWidth,
+            duration,
+            moved: false,
+            pointerId: event.pointerId,
+            pointerType: event.pointerType,
+            startTime: Number(animation.currentTime) || 0,
+            startX: event.clientX
+          };
+
+          grid.classList.add('is-dragging');
+          grid.setPointerCapture(event.pointerId);
+        });
+
+        grid.addEventListener('pointermove', (event) => {
+          if (!dragState || event.pointerId !== dragState.pointerId) return;
+
+          const distance = event.clientX - dragState.startX;
+          if (Math.abs(distance) > 4) {
+            dragState.moved = true;
+            hoveredGlyph = '';
+          }
+
+          const nextTime = dragState.startTime
+            - (distance / dragState.cycleWidth) * dragState.duration;
+          dragState.animation.currentTime = (
+            (nextTime % dragState.duration) + dragState.duration
+          ) % dragState.duration;
+        });
+
+        const finishDrag = (event, cancelled = false) => {
+          if (!dragState || event.pointerId !== dragState.pointerId) return;
+
+          const { animation, moved, pointerId, pointerType } = dragState;
+          suppressClick = moved;
+          dragState = null;
+          grid.classList.remove('is-dragging');
+
+          if (grid.hasPointerCapture(pointerId)) grid.releasePointerCapture(pointerId);
+
+          const shouldRemainPaused = !cancelled
+            && pointerType === 'mouse'
+            && grid.matches(':hover');
+
+          if (!shouldRemainPaused) {
+            animation.play();
+            heldAnimation = null;
+          }
+
+          setTimeout(() => {
+            suppressClick = false;
+          }, 0);
+        };
+
+        grid.addEventListener('pointerup', (event) => finishDrag(event));
+        grid.addEventListener('pointercancel', (event) => finishDrag(event, true));
+        grid.addEventListener('click', (event) => {
+          if (!suppressClick) return;
+          event.preventDefault();
+          event.stopImmediatePropagation();
+        }, true);
+
+        grid.addEventListener('focusin', (event) => {
+          const cell = event.target.closest('.glyph-cell');
+          if (!cell) return;
+          focusedGlyph = cell.textContent;
+          showGlyph(focusedGlyph);
+        });
+
+        grid.addEventListener('focusout', () => {
+          focusedGlyph = '';
+        });
+
+        const visibilityObserver = new IntersectionObserver(([entry]) => {
+          isVisible = entry.isIntersecting;
+          cancelAnimationFrame(trackingFrame);
+          if (isVisible) trackingFrame = requestAnimationFrame(trackCenteredGlyph);
+        }, { threshold: 0.05 });
+
+        visibilityObserver.observe(grid);
+
+        if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
+          let previousScrollY = window.scrollY;
+          let previousScrollTime = performance.now();
+          let currentRate = 1;
+          let targetRate = 1;
+          let speedFrame = 0;
+
+          const setPlaybackRate = (rate) => {
+            const marqueeAnimation = track.getAnimations()[0];
+            if (!marqueeAnimation) return;
+
+            if (typeof marqueeAnimation.updatePlaybackRate === 'function') {
+              marqueeAnimation.updatePlaybackRate(rate);
+            } else {
+              marqueeAnimation.playbackRate = rate;
+            }
+          };
+
+          const updateMarqueeSpeed = () => {
+            targetRate += (1 - targetRate) * 0.08;
+            currentRate += (targetRate - currentRate) * 0.16;
+            setPlaybackRate(currentRate);
+
+            if (Math.abs(currentRate - 1) > 0.01 || Math.abs(targetRate - 1) > 0.01) {
+              speedFrame = requestAnimationFrame(updateMarqueeSpeed);
+            } else {
+              currentRate = 1;
+              targetRate = 1;
+              setPlaybackRate(1);
+              speedFrame = 0;
+            }
+          };
+
+          window.addEventListener('scroll', () => {
+            const now = performance.now();
+            const elapsed = Math.max(now - previousScrollTime, 16);
+            const distance = Math.abs(window.scrollY - previousScrollY);
+            const velocity = distance / elapsed;
+
+            targetRate = Math.min(4, 1 + velocity * 1.6);
+            previousScrollY = window.scrollY;
+            previousScrollTime = now;
+
+            if (!speedFrame) speedFrame = requestAnimationFrame(updateMarqueeSpeed);
+          }, { passive: true });
+        }
+
+        grid.dataset.marqueeReady = 'true';
+        return true;
+      };
+
+      const initializePage = () => {
+        const label = document.querySelector('.hero-meta p:last-child');
+        const sliders = document.querySelectorAll('.range-row input[type="range"]');
+        const sizeSlider = sliders[0];
+        const trackSlider = sliders[1];
+
+        if (
+          !label
+          || !sizeSlider
+          || !trackSlider
+          || !setupHeroScrollSequence()
+          || !setupPosterSequence()
+          || !setupGlyphMarquee()
+          || !updateSiteCopy()
+        ) return false;
+        label.textContent = 'By Surya Newa';
+        sizeSlider.max = '200';
+        const setSliderValue = Object.getOwnPropertyDescriptor(
+          HTMLInputElement.prototype,
+          'value'
+        ).set;
+        setSliderValue.call(sizeSlider, '150');
+        sizeSlider.dispatchEvent(new Event('input', { bubbles: true }));
+        trackSlider.min = '0';
+        return true;
+      };
+
+      if (!initializePage()) {
+        const observer = new MutationObserver(() => {
+          if (initializePage()) observer.disconnect();
+        });
+
+        observer.observe(root, { childList: true, subtree: true });
+      }
+    </script>
+  </head>
+  <body>
+    <div id="root"></div>
+  </body>
+</html>
